@@ -124,6 +124,7 @@ export const ar = {
       commercial: 'تجاري',
       land: 'أرض',
       industrial: 'صناعي',
+      farm_pool: 'مزارع مع مسبح',
     },
     addProperty: 'إضافة عقار',
     editProperty: 'تعديل العقار',

@@ -126,6 +126,7 @@ export const en: Translations = {
       commercial: 'Commercial',
       land: 'Land',
       industrial: 'Industrial',
+      farm_pool: 'Farm with Pool',
     },
     addProperty: 'Add Property',
     editProperty: 'Edit Property',
