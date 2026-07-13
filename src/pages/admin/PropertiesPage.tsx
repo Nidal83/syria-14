@@ -9,6 +9,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { PROPERTY_TYPES } from '@/features/properties/schemas/property.schema';
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -30,6 +38,7 @@ interface PropertyRow {
   id: string;
   title: string;
   category: string;
+  property_type: string;
   listing_type: string;
   price: number;
   currency: string;
@@ -48,7 +57,7 @@ function useProperties() {
       const { data, error } = await supabase
         .from('properties')
         .select(
-          'id, title, category, listing_type, price, currency, status, reference_id, created_at, offices(office_name)',
+          'id, title, category, property_type, listing_type, price, currency, status, reference_id, created_at, offices(office_name)',
         )
         .order('created_at', { ascending: false });
       if (error) throw error;
@@ -130,6 +139,7 @@ export default function AdminPropertiesPage() {
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [propertyTypeFilter, setPropertyTypeFilter] = useState<string>('all');
 
   // No delete action anywhere in this page
   type Action = 'unpublish' | 'publish' | 'archive' | 'restore';
@@ -192,6 +202,7 @@ export default function AdminPropertiesPage() {
 
   const filtered = properties.filter((p) => {
     if (statusFilter !== 'all' && p.status !== statusFilter) return false;
+    if (propertyTypeFilter !== 'all' && p.property_type !== propertyTypeFilter) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
       if (
@@ -263,6 +274,19 @@ export default function AdminPropertiesPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
+        <Select value={propertyTypeFilter} onValueChange={setPropertyTypeFilter}>
+          <SelectTrigger className="w-[180px] shrink-0">
+            <SelectValue placeholder={t.property.propertyType} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t.common.all}</SelectItem>
+            {PROPERTY_TYPES.map((type) => (
+              <SelectItem key={type} value={type}>
+                {t.property.types[type]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <div className="flex flex-wrap gap-1.5">
           {filterTabs.map((s) => (
             <Button
@@ -291,7 +315,7 @@ export default function AdminPropertiesPage() {
                 <th className="px-4 py-3 text-start">{t.admin.propertyRef}</th>
                 <th className="px-4 py-3 text-start">{t.property.title}</th>
                 <th className="px-4 py-3 text-start">{t.admin.ownerOffice}</th>
-                <th className="px-4 py-3 text-start">{t.property.category}</th>
+                <th className="px-4 py-3 text-start">{t.property.propertyType}</th>
                 <th className="px-4 py-3 text-start">{t.property.price}</th>
                 <th className="px-4 py-3 text-start">{t.property.status}</th>
                 <th className="px-4 py-3 text-start">{t.admin.submittedAt}</th>
@@ -316,8 +340,8 @@ export default function AdminPropertiesPage() {
                     {p.offices?.office_name ?? '—'}
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">
-                    {t.property.categories[p.category as keyof typeof t.property.categories] ??
-                      p.category}
+                    {t.property.types[p.property_type as keyof typeof t.property.types] ??
+                      p.property_type}
                   </td>
                   <td className="px-4 py-3 text-muted-foreground" dir="ltr">
                     {p.price.toLocaleString()} {p.currency}

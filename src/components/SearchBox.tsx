@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/lib/i18n/context';
+import { PROPERTY_TYPES } from '@/features/properties/schemas/property.schema';
 import { PATHS } from '@/routes/paths';
 import { cn } from '@/lib/utils';
 
@@ -89,6 +90,8 @@ export default function SearchBox({ compact = false, className }: Props) {
   const [governorateId, setGovernorateId] = useState('');
   const [areaId, setAreaId] = useState('');
 
+  const [propertyType, setPropertyType] = useState('');
+
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [furnished, setFurnished] = useState('');
   const [floor, setFloor] = useState('');
@@ -114,6 +117,7 @@ export default function SearchBox({ compact = false, className }: Props) {
     const p = new URLSearchParams();
     if (listingType) p.set('listing_type', listingType);
     if (category) p.set('category', category);
+    if (propertyType) p.set('property_type', propertyType);
     if (governorateId) p.set('governorate_id', governorateId);
     if (areaId) p.set('area_id', areaId);
     if (furnished) p.set('furnished', furnished);
@@ -189,6 +193,19 @@ export default function SearchBox({ compact = false, className }: Props) {
       {/* ── Advanced filters ── */}
       {showAdvanced && (
         <div className="mt-3 space-y-3">
+          {/* Property type */}
+          <FilterBox
+            value={propertyType}
+            onValueChange={setPropertyType}
+            placeholder={t.property.propertyType}
+          >
+            {PROPERTY_TYPES.map((type) => (
+              <SelectItem key={type} value={type}>
+                {t.property.types[type]}
+              </SelectItem>
+            ))}
+          </FilterBox>
+
           {/* Row 2: furnished / floor / rooms / bathrooms */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <FilterBox

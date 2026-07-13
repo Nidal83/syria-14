@@ -19,13 +19,14 @@ function useSearchResults(params: URLSearchParams) {
       let q = supabase
         .from('properties')
         .select(
-          'id, title, slug, category, listing_type, price, currency, city, district, area_size, rooms, bathrooms, featured_image, status, furnished, created_at',
+          'id, title, slug, category, property_type, listing_type, price, currency, city, district, area_size, rooms, bathrooms, featured_image, status, furnished, created_at',
         )
         .eq('status', 'active')
         .order('created_at', { ascending: false });
 
       const listingType = params.get('listing_type');
       const category = params.get('category');
+      const propertyType = params.get('property_type');
       const governorateId = params.get('governorate_id');
       const areaId = params.get('area_id');
       const furnished = params.get('furnished');
@@ -39,6 +40,7 @@ function useSearchResults(params: URLSearchParams) {
 
       if (listingType) q = q.eq('listing_type', listingType as 'rent' | 'sale');
       if (category) q = q.eq('category', category);
+      if (propertyType) q = q.eq('property_type', propertyType);
       if (governorateId) q = q.eq('governorate_id', governorateId);
       if (areaId) q = q.eq('area_id', areaId);
       if (furnished === 'true') q = q.eq('furnished', true);
@@ -103,12 +105,14 @@ function FilterSummary({ params }: { params: URLSearchParams }) {
 
   const lt = params.get('listing_type');
   const cat = params.get('category');
+  const pt = params.get('property_type');
   const furnished = params.get('furnished');
   const minPrice = params.get('min_price');
   const maxPrice = params.get('max_price');
 
   if (lt) active.push(lt === 'sale' ? t.property.sale : t.property.rent);
   if (cat) active.push(t.property.categories[cat as keyof typeof t.property.categories] ?? cat);
+  if (pt) active.push(t.property.types[pt as keyof typeof t.property.types] ?? pt);
   if (furnished === 'true') active.push(t.property.furnished);
   if (furnished === 'false') active.push(t.property.unfurnished);
   if (minPrice || maxPrice) {
