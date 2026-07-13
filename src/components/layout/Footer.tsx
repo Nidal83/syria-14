@@ -17,7 +17,7 @@ const SOCIAL_LINKS = [
     icon: <Instagram className="h-4 w-4" />,
   },
   {
-    href: 'https://wa.me/',
+    href: 'https://wa.me/963992957996',
     label: 'WhatsApp',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">

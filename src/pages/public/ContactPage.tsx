@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Phone, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, CheckCircle2, MessageCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/lib/i18n/context';
 import { Button } from '@/components/ui/button';
@@ -61,9 +61,27 @@ export default function ContactPage() {
                   <p className="text-sm font-medium text-muted-foreground">
                     {t.contact.info.phoneLabel}
                   </p>
-                  <p dir="ltr" className="font-medium">
+                  <a dir="ltr" href="tel:+963992957996" className="font-medium hover:text-primary">
                     {t.contact.info.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {t.contact.info.whatsappLabel}
                   </p>
+                  <a
+                    dir="ltr"
+                    href="https://wa.me/963992957996"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium hover:text-primary"
+                  >
+                    {t.contact.info.whatsapp}
+                  </a>
                 </div>
               </div>
 
