@@ -1,9 +1,4 @@
-export type PropertyCategory =
-  | 'residential'
-  | 'commercial'
-  | 'land'
-  | 'industrial'
-  | 'agricultural';
+export type PropertyCategory = 'residential' | 'commercial' | 'land' | 'industrial';
 export type PropertyListingType = 'sale' | 'rent';
 export type PropertyStatus = 'draft' | 'pending' | 'active' | 'rejected';
 
