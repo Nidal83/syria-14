@@ -35,7 +35,7 @@ export async function fetchGovernorates(): Promise<Governorate[]> {
   const { data, error } = await supabase
     .from('governorates')
     .select('id, key, name_ar, name_en')
-    .order('name_ar');
+    .order('name_ar'); // base alphabetical order; caller applies custom sort via sortGovernorates()
   if (error) throw new Error(error.message);
   return data ?? [];
 }
@@ -45,7 +45,7 @@ export async function fetchAreasByGovernorate(governorateId: string): Promise<Ar
     .from('areas')
     .select('id, governorate_id, key, name_ar, name_en')
     .eq('governorate_id', governorateId)
-    .order('name_ar');
+    .order('name_ar'); // base alphabetical order; caller applies custom sort via sortAreas()
   if (error) throw new Error(error.message);
   return data ?? [];
 }
