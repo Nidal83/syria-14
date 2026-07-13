@@ -25,6 +25,7 @@ const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
 const RegisterPage = lazy(() => import('@/pages/auth/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('@/pages/auth/ResetPasswordPage'));
+const AuthCallbackPage = lazy(() => import('@/pages/auth/AuthCallbackPage'));
 
 // User
 const AccountPage = lazy(() => import('@/pages/user/AccountPage'));
@@ -166,6 +167,9 @@ const router = createBrowserRouter([
           { path: PATHS.adminApplications, element: <AdminApplicationsPage /> },
         ],
       },
+
+      // ── OAuth callback (no guard — user is mid-auth-flow) ────────────────
+      { path: PATHS.authCallback, element: <AuthCallbackPage /> },
 
       // ── 404 ───────────────────────────────────────────────────────────────
       { path: '*', element: <NotFoundPage /> },

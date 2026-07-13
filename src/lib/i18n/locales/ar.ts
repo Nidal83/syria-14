@@ -219,6 +219,7 @@ export const ar = {
       office: 'مكتب',
       building: 'بناء كامل',
       farm: 'مزرعة',
+      tourism: 'سياحي',
       other: 'أخرى',
     },
     feature: {

@@ -10,6 +10,7 @@ export const PROPERTY_TYPES = [
   'office',
   'building',
   'farm',
+  'tourism',
   'other',
 ] as const;
 export type PropertyType = (typeof PROPERTY_TYPES)[number];

@@ -221,6 +221,7 @@ export const en: Translations = {
       office: 'Office',
       building: 'Full building',
       farm: 'Farm',
+      tourism: 'Tourism / Tourist Property',
       other: 'Other',
     },
     feature: {

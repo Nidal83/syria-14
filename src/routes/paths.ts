@@ -18,6 +18,7 @@ export const PATHS = {
   register: '/register',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
+  authCallback: '/auth/callback',
 
   // User (authenticated)
   account: '/account',

@@ -226,6 +226,10 @@ export function Header() {
       {mobileOpen && (
         <div className="border-t border-white/10 bg-[#1F2C3D] md:hidden">
           <nav className="container flex flex-col gap-1 py-3" aria-label="Mobile navigation">
+            <div className="mb-1 flex items-center justify-between">
+              <LanguageSwitcher />
+            </div>
+
             {navLinks.map((link) => (
               <Link
                 key={link.href}
