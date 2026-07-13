@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useI18n } from '@/lib/i18n/context';
+import { sortAreas, sortGovernorates } from '@/lib/geo-order';
 import { FormShell } from '../FormShell';
 import {
   fetchGovernorates,
@@ -29,27 +30,27 @@ export function LocationSection() {
   const selectedGovId = form.watch('governorate_id');
 
   const [governorates, setGovernorates] = useState<Governorate[]>([]);
-  const [areas, setAreas] = useState<Area[]>([]);
+  const [rawAreas, setRawAreas] = useState<Area[]>([]);
   const [loadingGov, setLoadingGov] = useState(true);
   const [loadingAreas, setLoadingAreas] = useState(false);
 
   useEffect(() => {
     setLoadingGov(true);
     fetchGovernorates()
-      .then(setGovernorates)
+      .then((data) => setGovernorates(sortGovernorates(data)))
       .finally(() => setLoadingGov(false));
   }, []);
 
   useEffect(() => {
     if (!selectedGovId) {
-      setAreas([]);
+      setRawAreas([]);
       return;
     }
     const currentAreaId = form.getValues('area_id');
     setLoadingAreas(true);
     fetchAreasByGovernorate(selectedGovId)
       .then((fetchedAreas) => {
-        setAreas(fetchedAreas);
+        setRawAreas(fetchedAreas);
         // Clear area_id only when the current value doesn't belong to this governorate
         // (user switched governorate). Preserve it when loading existing edit data.
         if (currentAreaId && !fetchedAreas.some((a) => a.id === currentAreaId)) {
@@ -58,6 +59,13 @@ export function LocationSection() {
       })
       .finally(() => setLoadingAreas(false));
   }, [selectedGovId, form]);
+
+  // Re-sort areas whenever rawAreas or governorates change (handles edit-form
+  // case where governorates load after areas are already fetched).
+  const areas = useMemo(() => {
+    const govKey = governorates.find((g) => g.id === selectedGovId)?.key ?? '';
+    return sortAreas(govKey, rawAreas);
+  }, [rawAreas, governorates, selectedGovId]);
 
   function govName(g: Governorate) {
     return locale === 'ar' ? g.name_ar : g.name_en;

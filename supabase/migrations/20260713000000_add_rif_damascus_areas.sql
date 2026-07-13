@@ -7,7 +7,7 @@
 -- NOTE: الزبداني (Al-Zabadani) already exists as slug 'zabadani' (ID ...000000000010) — not re-inserted.
 -- ============================================================
 
-INSERT INTO public.areas (id, governorate_id, slug, name_ar, name_en)
+INSERT INTO public.areas (id, governorate_id, key, name_ar, name_en)
 VALUES
   ('b0020001-0000-0000-0000-000000000015', 'a0000001-0000-0000-0000-000000000002', 'airport-road', 'طريق المطار', 'Airport Road'),
   ('b0020001-0000-0000-0000-000000000016', 'a0000001-0000-0000-0000-000000000002', 'drousha', 'دروشا', 'Drousha'),

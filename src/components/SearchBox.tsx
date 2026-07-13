@@ -13,6 +13,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useI18n } from '@/lib/i18n/context';
 import { PROPERTY_TYPES } from '@/features/properties/schemas/property.schema';
+import { sortAreas, sortGovernorates } from '@/lib/geo-order';
 import { PATHS } from '@/routes/paths';
 import { cn } from '@/lib/utils';
 
@@ -24,25 +25,25 @@ function useGovernorates() {
     queryFn: async () => {
       const { data } = await supabase
         .from('governorates')
-        .select('id, name_ar, name_en')
+        .select('id, key, name_ar, name_en')
         .order('name_ar');
-      return data ?? [];
+      return sortGovernorates(data ?? []);
     },
     staleTime: Infinity,
   });
 }
 
-function useAreas(governorateId: string | null) {
+function useAreas(governorateId: string | null, governorateKey: string) {
   return useQuery({
     queryKey: ['areas', governorateId],
     queryFn: async () => {
       if (!governorateId) return [];
       const { data } = await supabase
         .from('areas')
-        .select('id, name_ar, name_en')
+        .select('id, key, name_ar, name_en')
         .eq('governorate_id', governorateId)
         .order('name_ar');
-      return data ?? [];
+      return sortAreas(governorateKey, data ?? []);
     },
     enabled: Boolean(governorateId),
     staleTime: Infinity,
@@ -103,7 +104,8 @@ export default function SearchBox({ compact = false, className }: Props) {
   const [maxArea, setMaxArea] = useState('');
 
   const { data: governorates = [] } = useGovernorates();
-  const { data: areas = [] } = useAreas(governorateId || null);
+  const governorateKey = governorates.find((g) => g.id === governorateId)?.key ?? '';
+  const { data: areas = [] } = useAreas(governorateId || null, governorateKey);
 
   const nameKey = locale === 'ar' ? 'name_ar' : 'name_en';
 
