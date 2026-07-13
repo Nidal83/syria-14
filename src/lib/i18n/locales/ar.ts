@@ -124,7 +124,6 @@ export const ar = {
       commercial: 'تجاري',
       land: 'أرض',
       industrial: 'صناعي',
-      agricultural: 'زراعي',
     },
     addProperty: 'إضافة عقار',
     editProperty: 'تعديل العقار',
