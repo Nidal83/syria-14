@@ -542,7 +542,7 @@ export default function PropertyDetailPage() {
           <div className="lg:col-span-4">
             <div className="space-y-4 lg:sticky lg:top-20">
               {/* Farm booking widget */}
-              {property.property_type === 'farm' && (
+              {property.property_type === 'farm_pool' && (
                 <BookingRequestCard
                   property={{
                     id: property.id,

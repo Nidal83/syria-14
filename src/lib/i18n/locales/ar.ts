@@ -218,7 +218,7 @@ export const ar = {
       shop: 'محل تجاري',
       office: 'مكتب',
       building: 'بناء كامل',
-      farm: 'مزرعة',
+      farm_pool: 'مزارع مع مسبح',
       tourism: 'سياحي',
       other: 'أخرى',
     },
