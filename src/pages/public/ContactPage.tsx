@@ -91,9 +91,13 @@ export default function ContactPage() {
                   <p className="text-sm font-medium text-muted-foreground">
                     {t.contact.info.emailLabel}
                   </p>
-                  <p dir="ltr" className="font-medium">
+                  <a
+                    dir="ltr"
+                    href={`mailto:${t.contact.info.email}`}
+                    className="font-medium hover:text-primary"
+                  >
                     {t.contact.info.email}
-                  </p>
+                  </a>
                 </div>
               </div>
 

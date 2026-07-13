@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Send } from 'lucide-react';
+import { Send, Phone, Mail } from 'lucide-react';
 import { Facebook, Instagram } from 'lucide-react';
 import { Logo } from '@/components/common/Logo';
 import { useI18n } from '@/lib/i18n/context';
@@ -121,6 +121,28 @@ export function Footer() {
                 <Link to={PATHS.contact} className="transition-colors hover:text-[#D8C4A8]">
                   {t.nav.contact}
                 </Link>
+              </li>
+              <li>
+                <a
+                  href="tel:+963992957996"
+                  dir="ltr"
+                  className="flex items-center gap-1.5 transition-colors hover:text-[#D8C4A8]"
+                  aria-label={t.contact.info.phoneLabel}
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {t.contact.info.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${t.contact.info.email}`}
+                  dir="ltr"
+                  className="flex items-center gap-1.5 transition-colors hover:text-[#D8C4A8]"
+                  aria-label={t.contact.info.emailLabel}
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {t.contact.info.email}
+                </a>
               </li>
             </ul>
           </div>
