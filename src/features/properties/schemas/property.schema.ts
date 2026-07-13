@@ -9,7 +9,7 @@ export const PROPERTY_TYPES = [
   'shop',
   'office',
   'building',
-  'farm',
+  'farm_pool',
   'tourism',
   'other',
 ] as const;
@@ -80,7 +80,7 @@ function toNumber(v: unknown): number | undefined {
 }
 
 // ─── Farm-pricing cross-field refinement ─────────────────────────────────────
-// Farm listings (property_type === 'farm') must set at least one price tier,
+// Farm listings (property_type === 'farm_pool') must set at least one price tier,
 // and max_booking_days must not be below min_booking_days. The refinement is a
 // no-op for every other property type, so non-farm listings are unaffected.
 
@@ -192,7 +192,7 @@ function propertyObject(v: ValidationMessages) {
     direction: z.string().optional(),
     view: z.string().optional(),
 
-    // ── Farm pricing (only meaningful when property_type === 'farm') ─────────
+    // ── Farm pricing (only meaningful when property_type === 'farm_pool') ─────────
     daily_price: z.preprocess(
       toNumber,
       z.number({ invalid_type_error: v.notANumber }).positive(v.mustBePositive).optional(),

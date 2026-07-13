@@ -220,7 +220,7 @@ export const en: Translations = {
       shop: 'Shop',
       office: 'Office',
       building: 'Full building',
-      farm: 'Farm',
+      farm_pool: 'Farm with Pool',
       tourism: 'Tourism / Tourist Property',
       other: 'Other',
     },
