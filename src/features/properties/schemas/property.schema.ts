@@ -94,17 +94,19 @@ interface FarmRefineShape {
   max_booking_days?: number;
 }
 
+const BOOKABLE_TYPES = new Set(['farm_pool', 'tourism']);
+
 function farmRefine(v: ValidationMessages) {
   return (data: FarmRefineShape, ctx: z.RefinementCtx) => {
-    if (data.property_type !== 'farm') {
-      // Every non-farm listing needs the single sale/rent price.
+    if (!BOOKABLE_TYPES.has(data.property_type ?? '')) {
+      // Every non-bookable listing needs the single sale/rent price.
       if (data.price == null) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: v.required, path: ['price'] });
       }
       return;
     }
 
-    // Farm listings price by booking tier — at least one must be set.
+    // Bookable listings (farm_pool, tourism) price by booking tier — at least one must be set.
     if (data.daily_price == null && data.weekly_price == null && data.monthly_price == null) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

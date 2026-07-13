@@ -54,7 +54,8 @@ export default function LoginPage() {
   }
 
   async function handleGoogle() {
-    await signInWithGoogle();
+    const result = await signInWithGoogle();
+    if (!result.success) setSubmitError('error' in result ? result.error : t.errors.generic);
   }
 
   return (

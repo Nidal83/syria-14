@@ -87,7 +87,7 @@ export async function insertProperty(payload: PropertyInsert): Promise<CreatedPr
       // Farms have no single price — surface the daily tier (falling back to
       // weekly/monthly) so the listing card still shows a number.
       price:
-        rest.property_type === 'farm_pool'
+        rest.property_type === 'farm_pool' || rest.property_type === 'tourism'
           ? (rest.daily_price ?? rest.weekly_price ?? rest.monthly_price ?? 0)
           : (rest.price ?? 0),
       currency: rest.currency,
@@ -116,11 +116,26 @@ export async function insertProperty(payload: PropertyInsert): Promise<CreatedPr
       city: rest.city,
       // Farm pricing — persisted only for farm listings; nulled otherwise so
       // the row stays clean when the type changes.
-      daily_price: rest.property_type === 'farm_pool' ? (rest.daily_price ?? null) : null,
-      weekly_price: rest.property_type === 'farm_pool' ? (rest.weekly_price ?? null) : null,
-      monthly_price: rest.property_type === 'farm_pool' ? (rest.monthly_price ?? null) : null,
-      min_booking_days: rest.property_type === 'farm_pool' ? (rest.min_booking_days ?? null) : null,
-      max_booking_days: rest.property_type === 'farm_pool' ? (rest.max_booking_days ?? null) : null,
+      daily_price:
+        rest.property_type === 'farm_pool' || rest.property_type === 'tourism'
+          ? (rest.daily_price ?? null)
+          : null,
+      weekly_price:
+        rest.property_type === 'farm_pool' || rest.property_type === 'tourism'
+          ? (rest.weekly_price ?? null)
+          : null,
+      monthly_price:
+        rest.property_type === 'farm_pool' || rest.property_type === 'tourism'
+          ? (rest.monthly_price ?? null)
+          : null,
+      min_booking_days:
+        rest.property_type === 'farm_pool' || rest.property_type === 'tourism'
+          ? (rest.min_booking_days ?? null)
+          : null,
+      max_booking_days:
+        rest.property_type === 'farm_pool' || rest.property_type === 'tourism'
+          ? (rest.max_booking_days ?? null)
+          : null,
     })
     .select('id')
     .single();
@@ -288,13 +303,26 @@ export async function updatePropertyFields(
       whatsapp: payload.whatsapp ?? '',
       video_url: payload.video_url ?? '',
       // Farm pricing — persisted only for farm listings; nulled otherwise.
-      daily_price: payload.property_type === 'farm_pool' ? (payload.daily_price ?? null) : null,
-      weekly_price: payload.property_type === 'farm_pool' ? (payload.weekly_price ?? null) : null,
-      monthly_price: payload.property_type === 'farm_pool' ? (payload.monthly_price ?? null) : null,
+      daily_price:
+        payload.property_type === 'farm_pool' || payload.property_type === 'tourism'
+          ? (payload.daily_price ?? null)
+          : null,
+      weekly_price:
+        payload.property_type === 'farm_pool' || payload.property_type === 'tourism'
+          ? (payload.weekly_price ?? null)
+          : null,
+      monthly_price:
+        payload.property_type === 'farm_pool' || payload.property_type === 'tourism'
+          ? (payload.monthly_price ?? null)
+          : null,
       min_booking_days:
-        payload.property_type === 'farm_pool' ? (payload.min_booking_days ?? null) : null,
+        payload.property_type === 'farm_pool' || payload.property_type === 'tourism'
+          ? (payload.min_booking_days ?? null)
+          : null,
       max_booking_days:
-        payload.property_type === 'farm_pool' ? (payload.max_booking_days ?? null) : null,
+        payload.property_type === 'farm_pool' || payload.property_type === 'tourism'
+          ? (payload.max_booking_days ?? null)
+          : null,
     })
     .eq('id', propertyId);
 

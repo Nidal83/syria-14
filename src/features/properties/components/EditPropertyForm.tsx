@@ -198,7 +198,7 @@ export default function EditPropertyForm() {
       </Form>
 
       {/* Read-only availability calendar — farm listings only */}
-      {watchedType === 'farm_pool' && id && (
+      {(watchedType === 'farm_pool' || watchedType === 'tourism') && id && (
         <div className="mt-4">
           <FormShell title={t.property.farm.availability}>
             <FarmAvailabilityCalendar propertyId={id} />
