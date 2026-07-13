@@ -21,7 +21,7 @@ export function FarmPricingSection() {
   const propertyType = useWatch({ control: form.control, name: 'property_type' });
   const currency = useWatch({ control: form.control, name: 'currency' });
 
-  if (propertyType !== 'farm_pool') return null;
+  if (propertyType !== 'farm_pool' && propertyType !== 'tourism') return null;
 
   const priceFields = [
     { name: 'daily_price', label: t.property.farm.dailyPrice },

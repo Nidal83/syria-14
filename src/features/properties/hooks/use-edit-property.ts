@@ -46,7 +46,7 @@ export function useEditProperty({
         property_type: values.property_type,
         listing_type: values.listing_type,
         price:
-          values.property_type === 'farm_pool'
+          values.property_type === 'farm_pool' || values.property_type === 'tourism'
             ? (values.daily_price ?? values.weekly_price ?? values.monthly_price ?? 0)
             : (values.price ?? 0),
         currency: values.currency,
