@@ -125,7 +125,7 @@ export const ar = {
       land: 'أرض',
       industrial: 'صناعي',
       farm_pool: 'مزارع مع مسبح',
-      tourism: 'سياحي',
+      tourism: 'فندقي',
     },
     addProperty: 'إضافة عقار',
     editProperty: 'تعديل العقار',
@@ -220,7 +220,7 @@ export const ar = {
       office: 'مكتب',
       building: 'بناء كامل',
       farm_pool: 'مزارع مع مسبح',
-      tourism: 'سياحي',
+      tourism: 'فندقي',
       other: 'أخرى',
     },
     feature: {
